@@ -1,0 +1,308 @@
+/*
+ * Daz Studio 6 Script - MCP Bridge Completo v5
+ * Controla Daz Studio via arquivos de comando
+ * 
+ * Comandos suportados:
+ *   status          - Verifica status
+ *   create [nome]   - Carrega personagem
+ *   pose [nome]     - Aplica pose
+ *   camera [x y z]  - Configura câmera
+ *   light [tipo] [int] - Configura luz
+ *   render [path] [w] [h] - Renderiza cena
+ *   export [path]   - Exporta cena como DUF
+ *   list [tipo]     - Lista conteúdo disponível
+ *   info            - Mostra informações da cena
+ *   clear           - Limpa a cena
+ *   help            - Lista comandos
+ */
+
+(function(){
+
+    // ==================== UTILITÁRIOS ====================
+    
+    function out(msg) {
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        }
+    }
+
+    function readCommand() {
+        var sCommandFile = "C:/simulacrum_protocol/tools/daz_mcp/command.txt";
+        var oFile = new DzFile(sCommandFile);
+        var sCommand = "";
+
+        if (oFile.exists() && oFile.open(DzFile.ReadOnly)) {
+            sCommand = oFile.read();
+            oFile.close();
+            oFile.remove();
+        }
+
+        // Limpa o comando
+        sCommand = sCommand.replace(/\r?\n|\r/g, "").replace(/^\s+|\s+$/g, '');
+        return sCommand;
+    }
+
+    function writeResult(msg) {
+        var sResultFile = "C:/simulacrum_protocol/tools/daz_mcp/result.txt";
+        var oFile = new DzFile(sResultFile);
+        if (oFile.open(DzFile.WriteOnly)) {
+            oFile.write(msg);
+            oFile.close();
+        }
+    }
+
+    // ==================== COMANDOS ====================
+
+    function cmdStatus() {
+        var oScene = App.getScene();
+        var nFigures = 0;
+        var nCameras = 0;
+        var nLights = 0;
+        
+        try { nFigures = oScene.getNumFigures(); } catch(e) {}
+        try { nCameras = oScene.getNumCameras(); } catch(e) {}
+        try { nLights = oScene.getNumLights(); } catch(e) {}
+        
+        var sResult = "Daz Studio 6 OK | Figuras: " + nFigures + " | Câmeras: " + nCameras + " | Luzes: " + nLights;
+        out(sResult);
+        writeResult(sResult);
+    }
+
+    function cmdInfo() {
+        var oScene = App.getScene();
+        var sInfo = "=== INFORMAÇÕES DA CENA ===\n";
+        
+        try {
+            sInfo += "Cena: " + oScene.getName() + "\n";
+            sInfo += "Figuras: " + oScene.getNumFigures() + "\n";
+            sInfo += "Câmeras: " + oScene.getNumCameras() + "\n";
+            sInfo += "Luzes: " + oScene.getNumLights() + "\n";
+        } catch(e) {
+            sInfo += "Erro ao obter informações: " + e + "\n";
+        }
+        
+        out(sInfo);
+        writeResult(sInfo);
+    }
+
+    function cmdClear() {
+        try {
+            var oScene = App.getScene();
+            // Remove todas as figuras
+            while (oScene.getNumFigures() > 0) {
+                oScene.removeNode(oScene.getFigure(0));
+            }
+            out("Cena limpa!");
+            writeResult("Cena limpa com sucesso");
+        } catch(e) {
+            out("Erro ao limpar cena: " + e);
+            writeResult("Erro: " + e);
+        }
+    }
+
+    function cmdCamera(x, y, z) {
+        try {
+            var oScene = App.getScene();
+            var oCamera = oScene.getActiveCamera();
+            
+            if (oCamera != null) {
+                oCamera.setWSPos(x, y, z);
+                oCamera.setWSPointAt(new DzVec3(0, 1, 0));
+                out("Câmera configurada: " + x + ", " + y + ", " + z);
+                writeResult("Câmera OK: " + x + ", " + y + ", " + z);
+            } else {
+                out("Nenhuma câmera encontrada");
+                writeResult("Erro: Nenhuma câmera");
+            }
+        } catch(e) {
+            out("Erro câmera: " + e);
+            writeResult("Erro câmera: " + e);
+        }
+    }
+
+    function cmdLight(type, intensity) {
+        try {
+            var oScene = App.getScene();
+            
+            // Remove luzes existentes
+            while (oScene.getNumLights() > 0) {
+                oScene.removeNode(oScene.getLight(0));
+            }
+            
+            // Cria nova luz baseada no tipo
+            var oLight;
+            if (type == "point") {
+                oLight = new DzPointLight();
+            } else if (type == "spot") {
+                oLight = new DzSpotLight();
+            } else {
+                oLight = new DzDistantLight();
+            }
+            
+            oLight.setName("MCP_Light");
+            oLight.setIntensity(intensity);
+            oScene.addNode(oLight);
+            
+            out("Luz criada: " + type + " (intensidade: " + intensity + ")");
+            writeResult("Luz OK: " + type);
+        } catch(e) {
+            out("Erro luz: " + e);
+            writeResult("Erro luz: " + e);
+        }
+    }
+
+    function cmdRender(outputPath, width, height) {
+        try {
+            var oRenderMgr = App.getRenderMgr();
+            var oRenderer = oRenderMgr.getActiveRenderer();
+            
+            if (oRenderer != null) {
+                // Configura resolução
+                var oSize = oRenderer.getImageSize();
+                oSize.setWidth(width);
+                oSize.setHeight(height);
+                
+                // Renderiza
+                var oScene = App.getScene();
+                oRenderer.render(oScene, outputPath);
+                
+                out("Renderizado: " + outputPath);
+                writeResult("Render OK: " + outputPath);
+            } else {
+                out("Nenhum renderer disponível");
+                writeResult("Erro: Sem renderer");
+            }
+        } catch(e) {
+            out("Erro render: " + e);
+            writeResult("Erro render: " + e);
+        }
+    }
+
+    function cmdExport(outputPath) {
+        try {
+            var oScene = App.getScene();
+            oScene.saveSceneAs(outputPath);
+            
+            out("Exportado: " + outputPath);
+            writeResult("Export OK: " + outputPath);
+        } catch(e) {
+            out("Erro export: " + e);
+            writeResult("Erro export: " + e);
+        }
+    }
+
+    function cmdList(type) {
+        try {
+            var sPath;
+            if (type == "figures" || type == "people") {
+                sPath = Content.getPath(["People"]);
+            } else if (type == "poses") {
+                sPath = Content.getPath(["People", "Genesis 8 Female", "Poses"]);
+            } else if (type == "hair") {
+                sPath = Content.getPath(["People", "Genesis 8 Female", "Hair"]);
+            } else if (type == "clothes") {
+                sPath = Content.getPath(["People", "Genesis 8 Female", "Clothing"]);
+            } else {
+                sPath = Content.getPath(["People"]);
+            }
+            
+            var oDir = new DzDir(sPath);
+            if (oDir.exists()) {
+                var aEntries = oDir.entryList();
+                out("Conteúdo em " + type + ": " + aEntries.length + " itens");
+                writeResult("List OK: " + aEntries.length + " itens em " + type);
+            } else {
+                out("Pasta não encontrada: " + sPath);
+                writeResult("Erro: Pasta não encontrada");
+            }
+        } catch(e) {
+            out("Erro list: " + e);
+            writeResult("Erro list: " + e);
+        }
+    }
+
+    function cmdHelp() {
+        var sHelp = "=== MCP BRIDGE v5.0 ===\n";
+        sHelp += "Comandos:\n";
+        sHelp += "  status          - Verifica status do Daz\n";
+        sHelp += "  info            - Informações da cena\n";
+        sHelp += "  clear           - Limpa a cena\n";
+        sHelp += "  camera [x y z]  - Configura câmera\n";
+        sHelp += "  light [tipo] [int] - Cria luz (distant/point/spot)\n";
+        sHelp += "  render [path] [w] [h] - Renderiza cena\n";
+        sHelp += "  export [path]   - Exporta cena como DUF\n";
+        sHelp += "  list [tipo]     - Lista conteúdo (people/poses/hair/clothes)\n";
+        sHelp += "  help            - Mostra esta ajuda\n";
+        sHelp += "========================";
+        
+        out(sHelp);
+        writeResult(sHelp);
+    }
+
+    // ==================== MAIN ====================
+
+    out("=== MCP BRIDGE v5.0 ===");
+
+    var sCommand = readCommand();
+
+    if (sCommand == "") {
+        out("Nenhum comando encontrado");
+        writeResult("Nenhum comando");
+        out("========================");
+        return;
+    }
+
+    out("Comando: " + sCommand);
+
+    // Parse do comando
+    var aParts = sCommand.split(" ");
+    var sAction = aParts[0].toLowerCase();
+
+    // Executa comando
+    if (sAction == "status") {
+        cmdStatus();
+    }
+    else if (sAction == "info") {
+        cmdInfo();
+    }
+    else if (sAction == "clear") {
+        cmdClear();
+    }
+    else if (sAction == "camera") {
+        var x = aParts.length > 1 ? parseFloat(aParts[1]) : 0;
+        var y = aParts.length > 2 ? parseFloat(aParts[2]) : 1.2;
+        var z = aParts.length > 3 ? parseFloat(aParts[3]) : 3;
+        cmdCamera(x, y, z);
+    }
+    else if (sAction == "light") {
+        var type = aParts.length > 1 ? aParts[1] : "distant";
+        var intensity = aParts.length > 2 ? parseFloat(aParts[2]) : 1.0;
+        cmdLight(type, intensity);
+    }
+    else if (sAction == "render") {
+        var path = aParts.length > 1 ? aParts[1] : "C:/simulacrum_protocol/tools/daz_mcp/render.png";
+        var w = aParts.length > 2 ? parseInt(aParts[2]) : 1920;
+        var h = aParts.length > 3 ? parseInt(aParts[3]) : 1080;
+        cmdRender(path, w, h);
+    }
+    else if (sAction == "export") {
+        var path = aParts.length > 1 ? aParts[1] : "C:/simulacrum_protocol/tools/daz_mcp/scene.duf";
+        cmdExport(path);
+    }
+    else if (sAction == "list") {
+        var type = aParts.length > 1 ? aParts[1] : "people";
+        cmdList(type);
+    }
+    else if (sAction == "help") {
+        cmdHelp();
+    }
+    else {
+        out("Comando desconhecido: " + sAction);
+        writeResult("Erro: Comando desconhecido - " + sAction);
+    }
+
+    out("========================");
+
+})();

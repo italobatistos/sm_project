@@ -1,0 +1,82 @@
+/*
+ * Daz Studio 6 Script - API Explorer v3
+ * Lista todos os panes disponíveis
+ */
+
+(function(){
+
+    function out(msg) {
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        }
+    }
+
+    function writeResult(msg) {
+        var oFile = new DzFile("C:/simulacrum_protocol/tools/daz_mcp/result.txt");
+        if (oFile.open(DzFile.WriteOnly)) {
+            oFile.write(msg);
+            oFile.close();
+        }
+    }
+
+    out("=== API EXPLORER v3 ===");
+    var sResult = "";
+
+    // Lista todos os panes
+    out("Listando panes...");
+    try {
+        var oPaneMgr = MainWindow.getPaneMgr();
+        var nNumPanes = oPaneMgr.getNumPanes();
+        out("Total de panes: " + nNumPanes);
+        sResult += "Total panes: " + nNumPanes + "\n";
+        
+        for (var i = 0; i < nNumPanes; i++) {
+            try {
+                var oPane = oPaneMgr.getPane(i);
+                if (oPane) {
+                    var sName = oPane.getName();
+                    var sType = oPane.getPaneType();
+                    out("  Pane " + i + ": " + sName + " (" + sType + ")");
+                    sResult += "Pane " + i + ": " + sName + " [" + sType + "]\n";
+                }
+            } catch(e) {
+                out("  Pane " + i + ": ERROR");
+            }
+        }
+    } catch(e) {
+        out("ERROR listing panes: " + e);
+    }
+
+    // Tenta encontrar a cena via ActionMgr
+    out("Procurando ações de cena...");
+    try {
+        var oActionMgr = MainWindow.getActionMgr();
+        var nNumActions = oActionMgr.getNumActions();
+        out("Total de ações: " + nNumActions);
+        sResult += "Total actions: " + nNumActions + "\n";
+        
+        // Procura ações relacionadas a cena
+        for (var i = 0; i < Math.min(nNumActions, 50); i++) {
+            try {
+                var oAction = oActionMgr.getAction(i);
+                if (oAction) {
+                    var sName = oAction.getName();
+                    if (sName.toLowerCase().indexOf("scene") >= 0 || 
+                        sName.toLowerCase().indexOf("figure") >= 0 ||
+                        sName.toLowerCase().indexOf("camera") >= 0) {
+                        out("  Action " + i + ": " + sName);
+                        sResult += "Action " + i + ": " + sName + "\n";
+                    }
+                }
+            } catch(e) {}
+        }
+    } catch(e) {
+        out("ERROR listing actions: " + e);
+    }
+
+    out("========================");
+    writeResult(sResult);
+
+})();

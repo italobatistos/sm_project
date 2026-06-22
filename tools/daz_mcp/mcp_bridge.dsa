@@ -1,0 +1,163 @@
+/*
+ * Daz Studio Script - MCP Bridge
+ * Este script permite controlar o Daz Studio via arquivos de comandos.
+ * 
+ * Como usar:
+ * 1. Abra o Daz Studio
+ * 2. Vá em Script > Run Script
+ * 3. Selecione este arquivo
+ * 4. O script ficará monitorando o arquivo de comandos
+ */
+
+// Configurações
+var sCommandFile = "C:/simulacrum_protocol/tools/daz_mcp/command.txt";
+var sLogFile = "C:/simulacrum_protocol/tools/daz_mcp/log.txt";
+
+// Função para log
+function log(sMessage) {
+    var oFile = new DzFile(sLogFile);
+    oFile.open(DzFile.WriteOnly);
+    oFile.write(sMessage + "\n");
+    oFile.close();
+}
+
+// Função para ler comando
+function readCommand() {
+    var oFile = new DzFile(sCommandFile);
+    if (oFile.exists() && oFile.open(DzFile.ReadOnly)) {
+        var sCommand = oFile.gets();
+        oFile.close();
+        
+        // Remove o arquivo após ler
+        oFile.remove();
+        
+        return sCommand;
+    }
+    return null;
+}
+
+// Função para executar comando
+function executeCommand(sCommand) {
+    var aParts = sCommand.split(" ");
+    var sAction = aParts[0];
+    
+    log("Executando: " + sCommand);
+    
+    if (sAction == "create") {
+        // Criar personagem
+        var oScene = App.getScene();
+        var sName = aParts.length > 1 ? aParts[1] : "Genesis8Female";
+        
+        // Carrega Genesis 8 Female
+        var sPath = Content.getPath(["People", "Genesis 8 Female"]);
+        App.getImportMgr().importFile(sPath + "/Genesis8Female.duf", false);
+        
+        log("Personagem criado: " + sName);
+    }
+    else if (sAction == "pose") {
+        // Aplicar pose
+        var oScene = App.getScene();
+        var oFigures = oScene.getRootFigureList();
+        
+        if (oFigures.length > 0) {
+            var oFigure = oFigures[0];
+            var sPose = aParts.length > 1 ? aParts[1] : "default";
+            
+            var sPosePath = Content.getPath(["Poses", "Genesis 8 Female"]);
+            oFigure.applyPose(sPosePath + "/" + sPose + ".duf");
+            
+            log("Pose aplicada: " + sPose);
+        }
+    }
+    else if (sAction == "camera") {
+        // Configurar câmera
+        var oScene = App.getScene();
+        var oCamera = oScene.getActiveCamera();
+        
+        if (oCamera != null) {
+            var x = aParts.length > 1 ? parseFloat(aParts[1]) : 0;
+            var y = aParts.length > 2 ? parseFloat(aParts[2]) : 1.2;
+            var z = aParts.length > 3 ? parseFloat(aParts[3]) : 3;
+            
+            oCamera.setWSPos(x, y, z);
+            oCamera.setWSPointAt(new DzVec3(0, 1, 0));
+            
+            log("Câmera configurada");
+        }
+    }
+    else if (sAction == "render") {
+        // Renderizar
+        var oScene = App.getScene();
+        var oRenderer = App.getRenderMgr().getRenderer("NVIDIA Iray");
+        
+        if (oRenderer != null) {
+            var sOutput = aParts.length > 1 ? aParts[1] : "C:/simulacrum_protocol/tools/daz_mcp/render.png";
+            var nWidth = aParts.length > 2 ? parseInt(aParts[2]) : 1920;
+            var nHeight = aParts.length > 3 ? parseInt(aParts[3]) : 1080;
+            
+            oRenderer.getImageSize().setWidth(nWidth);
+            oRenderer.getImageSize().setHeight(nHeight);
+            
+            oRenderer.render(oScene, sOutput);
+            
+            log("Renderizado: " + sOutput);
+        }
+    }
+    else if (sAction == "export") {
+        // Exportar cena
+        var oScene = App.getScene();
+        var sPath = aParts.length > 1 ? aParts[1] : "C:/simulacrum_protocol/tools/daz_mcp/scene.duf";
+        
+        oScene.saveSceneAs(sPath);
+        
+        log("Cena exportada: " + sPath);
+    }
+    else if (sAction == "light") {
+        // Configurar luz
+        var oScene = App.getScene();
+        var sType = aParts.length > 1 ? aParts[1] : "distant";
+        var nIntensity = aParts.length > 2 ? parseFloat(aParts[2]) : 1.0;
+        
+        // Remove luzes existentes
+        var oLights = oScene.getLightList();
+        for (var i = oLights.length - 1; i >= 0; i--) {
+            oScene.removeNode(oLights[i]);
+        }
+        
+        // Cria nova luz
+        var oLight;
+        if (sType == "distant") {
+            oLight = new DzDistantLight();
+        } else if (sType == "point") {
+            oLight = new DzPointLight();
+        } else if (sType == "spot") {
+            oLight = new DzSpotLight();
+        }
+        
+        if (oLight != null) {
+            oLight.setName("MCP_Light");
+            oLight.setIntensity(nIntensity);
+            oScene.addNode(oLight);
+            
+            log("Luz configurada: " + sType);
+        }
+    }
+    else if (sAction == "help") {
+        log("Comandos: create, pose, camera, render, export, light, help");
+    }
+}
+
+// Loop principal - verifica comandos
+log("MCP Bridge iniciado");
+log("Aguardando comandos em: " + sCommandFile);
+
+// Verifica se há um comando pendente
+var sCommand = readCommand();
+if (sCommand != null) {
+    executeCommand(sCommand);
+    log("Comando executado: " + sCommand);
+} else {
+    log("Nenhum comando encontrado");
+}
+
+log("MCP Bridge finalizado");

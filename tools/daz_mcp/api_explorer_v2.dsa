@@ -1,0 +1,135 @@
+/*
+ * Daz Studio 6 Script - API Explorer v2
+ * Explora RenderMgr, PaneMgr e ActionMgr para encontrar cena
+ */
+
+(function(){
+
+    function out(msg) {
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        }
+    }
+
+    function writeResult(msg) {
+        var oFile = new DzFile("C:/simulacrum_protocol/tools/daz_mcp/result.txt");
+        if (oFile.open(DzFile.WriteOnly)) {
+            oFile.write(msg);
+            oFile.close();
+        }
+    }
+
+    out("=== API EXPLORER v2 ===");
+    var sResult = "";
+
+    // Explora RenderMgr
+    out("Explorando RenderMgr...");
+    try {
+        var oRenderMgr = App.getRenderMgr();
+        var aRenderProps = ["getActiveRenderer", "getNumRenderers", "getRenderer", "getRendererList"];
+        for (var i = 0; i < aRenderProps.length; i++) {
+            var sProp = aRenderProps[i];
+            try {
+                var oVal = oRenderMgr[sProp];
+                if (typeof oVal === "function") {
+                    out("  RenderMgr." + sProp + " = FUNCTION");
+                    sResult += "RenderMgr." + sProp + "=OK\n";
+                } else {
+                    out("  RenderMgr." + sProp + " = " + typeof oVal);
+                    sResult += "RenderMgr." + sProp + "=" + typeof oVal + "\n";
+                }
+            } catch(e) {
+                out("  RenderMgr." + sProp + " = ERROR");
+                sResult += "RenderMgr." + sProp + "=ERROR\n";
+            }
+        }
+    } catch(e) {
+        out("RenderMgr ERROR: " + e);
+    }
+
+    // Explora PaneMgr
+    out("Explorando PaneMgr...");
+    try {
+        var oPaneMgr = MainWindow.getPaneMgr();
+        var aPaneProps = ["getNumPanes", "getPane", "findPane", "getPaneList"];
+        for (var i = 0; i < aPaneProps.length; i++) {
+            var sProp = aPaneProps[i];
+            try {
+                var oVal = oPaneMgr[sProp];
+                if (typeof oVal === "function") {
+                    out("  PaneMgr." + sProp + " = FUNCTION");
+                    sResult += "PaneMgr." + sProp + "=OK\n";
+                } else {
+                    out("  PaneMgr." + sProp + " = " + typeof oVal);
+                    sResult += "PaneMgr." + sProp + "=" + typeof oVal + "\n";
+                }
+            } catch(e) {
+                out("  PaneMgr." + sProp + " = ERROR");
+                sResult += "PaneMgr." + sProp + "=ERROR\n";
+            }
+        }
+    } catch(e) {
+        out("PaneMgr ERROR: " + e);
+    }
+
+    // Explora ActionMgr
+    out("Explorando ActionMgr...");
+    try {
+        var oActionMgr = MainWindow.getActionMgr();
+        var aActionProps = ["getNumActions", "getAction", "findAction"];
+        for (var i = 0; i < aActionProps.length; i++) {
+            var sProp = aActionProps[i];
+            try {
+                var oVal = oActionMgr[sProp];
+                if (typeof oVal === "function") {
+                    out("  ActionMgr." + sProp + " = FUNCTION");
+                    sResult += "ActionMgr." + sProp + "=OK\n";
+                } else {
+                    out("  ActionMgr." + sProp + " = " + typeof oVal);
+                    sResult += "ActionMgr." + sProp + "=" + typeof oVal + "\n";
+                }
+            } catch(e) {
+                out("  ActionMgr." + sProp + " = ERROR");
+                sResult += "ActionMgr." + sProp + "=ERROR\n";
+            }
+        }
+    } catch(e) {
+        out("ActionMgr ERROR: " + e);
+    }
+
+    // Explora Scene Pane
+    out("Explorando Scene Pane...");
+    try {
+        var oScenePane = MainWindow.getPaneMgr().findPane("select");
+        if (oScenePane) {
+            out("  Scene Pane encontrado!");
+            sResult += "ScenePane=FOUND\n";
+            
+            // Tenta pegar seleção
+            var aSelProps = ["getSelection", "getNumSelected", "getSelectedNode"];
+            for (var i = 0; i < aSelProps.length; i++) {
+                var sProp = aSelProps[i];
+                try {
+                    var oVal = oScenePane[sProp];
+                    if (typeof oVal === "function") {
+                        out("  ScenePane." + sProp + " = FUNCTION");
+                        sResult += "ScenePane." + sProp + "=OK\n";
+                    }
+                } catch(e) {
+                    out("  ScenePane." + sProp + " = ERROR");
+                }
+            }
+        } else {
+            out("  Scene Pane não encontrado");
+            sResult += "ScenePane=NOT_FOUND\n";
+        }
+    } catch(e) {
+        out("Scene Pane ERROR: " + e);
+    }
+
+    out("========================");
+    writeResult(sResult);
+
+})();

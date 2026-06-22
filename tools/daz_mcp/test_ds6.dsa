@@ -1,0 +1,45 @@
+/*
+ * Daz Studio 6 Script - Teste MCP
+ * Sintaxe correta para DS6
+ */
+
+(function(){
+
+    // Funcao para output no console
+    function out(msg) {
+        // Usa o recurso de debug do Daz Studio
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        } else {
+            // Fallback - mostra como titulo da janela
+            App.setWindowTitle("MCP: " + msg);
+        }
+    }
+
+    out("================================");
+    out("  MCP BRIDGE - TESTE OK");
+    out("  Daz Studio 6 detectado");
+    out("================================");
+
+    // Verifica arquivo de comando
+    var sCommandFile = "C:/simulacrum_protocol/tools/daz_mcp/command.txt";
+    var oFile = new DzFile(sCommandFile);
+
+    if (oFile.exists()) {
+        if (oFile.open(DzFile.ReadOnly)) {
+            var sCommand = oFile.gets();
+            oFile.close();
+            oFile.remove();
+            out("COMANDO: " + sCommand);
+        }
+    } else {
+        out("Nenhum comando encontrado");
+    }
+
+    out("================================");
+    out("  FIM DO TESTE");
+    out("================================");
+
+})();

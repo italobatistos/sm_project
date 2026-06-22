@@ -1,0 +1,107 @@
+/*
+ * Daz Studio 6 Script - API Explorer v6
+ * Enumera TODAS as propriedades da Scene Pane
+ */
+
+(function(){
+
+    function out(msg) {
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        }
+    }
+
+    function writeResult(msg) {
+        var oFile = new DzFile("C:/simulacrum_protocol/tools/daz_mcp/result.txt");
+        if (oFile.open(DzFile.WriteOnly)) {
+            oFile.write(msg);
+            oFile.close();
+        }
+    }
+
+    out("=== API EXPLORER v6 ===");
+    var sResult = "";
+
+    // Encontra a Scene Pane
+    var oPaneMgr = MainWindow.getPaneMgr();
+    var aPanes = oPaneMgr.getPaneList();
+    var oScenePane = null;
+    
+    for (var i = 0; i < aPanes.length; i++) {
+        if (aPanes[i].name == "Scene") {
+            oScenePane = aPanes[i];
+            break;
+        }
+    }
+    
+    if (!oScenePane) {
+        out("Scene Pane não encontrado");
+        return;
+    }
+    
+    out("Scene Pane encontrado: " + oScenePane.className());
+    
+    // Enumera propriedades usando Reflection
+    out("\n=== Propriedades ===");
+    try {
+        // Tenta acessar propriedades diretamente
+        var aNames = ["treeWidget", "listWidget", "getTreeWidget", "getListView", 
+                      "widget", "getWidget", "w", "getW", "getPaneWidget",
+                      "getHierarchy", "hierarchy", "scene", "getSceneWidget"];
+        
+        for (var i = 0; i < aNames.length; i++) {
+            var sName = aNames[i];
+            try {
+                var oVal = oScenePane[sName];
+                if (oVal !== undefined) {
+                    out("  " + sName + " = " + typeof oVal);
+                    sResult += sName + "=" + typeof oVal + "\n";
+                    
+                    // Se for objeto, tenta enumerar propriedades
+                    if (typeof oVal === "object" && oVal != null) {
+                        var aObjProps = [];
+                        for (var p in oVal) {
+                            aObjProps.push(p);
+                        }
+                        if (aObjProps.length > 0) {
+                            out("    Props: " + aObjProps.join(", "));
+                            sResult += "  " + sName + "_props: " + aObjProps.join(",") + "\n";
+                        }
+                    }
+                }
+            } catch(e) {}
+        }
+    } catch(e) {
+        out("ERROR: " + e);
+    }
+
+    // Tenta widget()
+    out("\nTestando widget...");
+    try {
+        var oWidget = oScenePane.widget;
+        if (oWidget) {
+            out("  widget encontrado: " + oWidget.className());
+            sResult += "widget: " + oWidget.className() + "\n";
+            
+            // Enumera filhos
+            try {
+                var aChildren = oWidget.getChildrenOfWidget();
+                out("  Filhos: " + aChildren.length);
+                for (var i = 0; i < Math.min(aChildren.length, 10); i++) {
+                    out("    Child " + i + ": " + aChildren[i].className() + " name=" + aChildren[i].objectName);
+                    sResult += "child" + i + ": " + aChildren[i].className() + "\n";
+                }
+            } catch(e) {
+                out("  getChildren ERROR: " + e);
+            }
+        }
+    } catch(e) {
+        out("  widget ERROR: " + e);
+    }
+
+    out("========================");
+    writeResult(sResult);
+
+})();

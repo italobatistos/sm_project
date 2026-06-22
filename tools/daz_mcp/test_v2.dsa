@@ -1,0 +1,28 @@
+/*
+ * Daz Studio Script - Teste MCP (v2)
+ * Usa println para saida direta no console
+ */
+
+println("================================");
+println("  MCP BRIDGE - TESTE OK");
+println("  Daz Studio 6 detectado");
+println("================================");
+
+// Verifica arquivo de comando
+var sCommandFile = "C:/simulacrum_protocol/tools/daz_mcp/command.txt";
+var oFile = new DzFile(sCommandFile);
+
+if (oFile.exists()) {
+    if (oFile.open(DzFile.ReadOnly)) {
+        var sCommand = oFile.gets();
+        oFile.close();
+        oFile.remove();
+        println("COMANDO: " + sCommand);
+    }
+} else {
+    println("Nenhum comando encontrado");
+}
+
+println("================================");
+println("  FIM DO TESTE");
+println("================================");

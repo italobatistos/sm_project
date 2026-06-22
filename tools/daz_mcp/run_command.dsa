@@ -1,0 +1,43 @@
+/*
+ * Daz Studio Script - Executar Comando Único
+ * Execute este script e ele irá processar o comando em command.txt
+ */
+
+var sCommandFile = "C:/simulacrum_protocol/tools/daz_mcp/command.txt";
+var sLogFile = "C:/simulacrum_protocol/tools/daz_mcp/log.txt";
+
+// Lê o arquivo de comando
+var oFile = new DzFile(sCommandFile);
+var sCommand = "";
+
+if (oFile.exists() && oFile.open(DzFile.ReadOnly)) {
+    sCommand = oFile.gets();
+    oFile.close();
+    oFile.remove();
+}
+
+if (sCommand == null || sCommand == "") {
+    App.log("Nenhum comando encontrado em: " + sCommandFile);
+} else {
+    App.log("Comando: " + sCommand);
+    
+    // Processa o comando
+    if (sCommand == "help") {
+        App.log("Comandos: create, pose, camera, light, render, export");
+    }
+    else if (sCommand == "status") {
+        var oScene = App.getScene();
+        var oFigures = oScene.getRootFigureList();
+        App.log("Figuras na cena: " + oFigures.length);
+    }
+    else if (sCommand.indexOf("create") == 0) {
+        var oScene = App.getScene();
+        App.log("Cena pronta para uso");
+    }
+    else if (sCommand.indexOf("render") == 0) {
+        App.log("Use File > Render para renderizar");
+    }
+    else {
+        App.log("Comando não reconhecido: " + sCommand);
+    }
+}

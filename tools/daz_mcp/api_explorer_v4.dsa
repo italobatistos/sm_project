@@ -1,0 +1,85 @@
+/*
+ * Daz Studio 6 Script - API Explorer v4
+ * Usa getPaneList() e busca ações de cena
+ */
+
+(function(){
+
+    function out(msg) {
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        }
+    }
+
+    function writeResult(msg) {
+        var oFile = new DzFile("C:/simulacrum_protocol/tools/daz_mcp/result.txt");
+        if (oFile.open(DzFile.WriteOnly)) {
+            oFile.write(msg);
+            oFile.close();
+        }
+    }
+
+    out("=== API EXPLORER v4 ===");
+    var sResult = "";
+
+    // Usa getPaneList
+    out("getPaneList...");
+    try {
+        var oPaneMgr = MainWindow.getPaneMgr();
+        var aPanes = oPaneMgr.getPaneList();
+        out("Panes encontrados: " + aPanes.length);
+        sResult += "Panes: " + aPanes.length + "\n";
+        
+        for (var i = 0; i < aPanes.length; i++) {
+            try {
+                var oPane = aPanes[i];
+                // Tenta diferentes métodos para obter info
+                var sInfo = "Pane " + i + ": ";
+                try { sInfo += "name=" + oPane.name; } catch(e) {}
+                try { sInfo += " title=" + oPane.getTitle(); } catch(e) {}
+                try { sInfo += " type=" + oPane.className(); } catch(e) {}
+                out("  " + sInfo);
+                sResult += sInfo + "\n";
+            } catch(e) {
+                out("  Pane " + i + ": " + e);
+            }
+        }
+    } catch(e) {
+        out("ERROR: " + e);
+    }
+
+    // Busca ações de cena (apenas as primeiras 100)
+    out("\nBuscando ações de cena...");
+    try {
+        var oActionMgr = MainWindow.getActionMgr();
+        var nTotal = oActionMgr.getNumActions();
+        var nFound = 0;
+        
+        for (var i = 0; i < nTotal && nFound < 20; i++) {
+            try {
+                var oAction = oActionMgr.getAction(i);
+                if (oAction) {
+                    var sName = oAction.getName();
+                    var sNameLower = sName.toLowerCase();
+                    if (sNameLower.indexOf("scene") >= 0 || 
+                        sNameLower.indexOf("figure") >= 0 ||
+                        sNameLower.indexOf("load") >= 0 ||
+                        sNameLower.indexOf("import") >= 0) {
+                        out("  Action: " + sName);
+                        sResult += "Action: " + sName + "\n";
+                        nFound++;
+                    }
+                }
+            } catch(e) {}
+        }
+        out("Encontradas " + nFound + " ações relevantes");
+    } catch(e) {
+        out("ERROR: " + e);
+    }
+
+    out("========================");
+    writeResult(sResult);
+
+})();

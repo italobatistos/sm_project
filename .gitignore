@@ -1,0 +1,48 @@
+# Build artifacts
+build/
+build*.zip
+build*.tar.gz
+
+# Ren'Py compiled files
+*.rpyc
+*.rpymc
+
+# Saves
+saves/
+saves*/
+
+# Logs
+log.txt
+log*.txt
+
+# Temp files
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ren'Py specific
+tmp/
+cache/
+tmp/cache/
+tmp/saves/
+
+# Backup files
+*.bak
+*~

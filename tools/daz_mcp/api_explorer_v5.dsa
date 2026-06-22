@@ -1,0 +1,110 @@
+/*
+ * Daz Studio 6 Script - API Explorer v5
+ * Explora a Scene Pane (DzHierarchyPane)
+ */
+
+(function(){
+
+    function out(msg) {
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        }
+    }
+
+    function writeResult(msg) {
+        var oFile = new DzFile("C:/simulacrum_protocol/tools/daz_mcp/result.txt");
+        if (oFile.open(DzFile.WriteOnly)) {
+            oFile.write(msg);
+            oFile.close();
+        }
+    }
+
+    out("=== API EXPLORER v5 ===");
+    var sResult = "";
+
+    // Encontra a Scene Pane
+    out("Encontrando Scene Pane...");
+    try {
+        var oPaneMgr = MainWindow.getPaneMgr();
+        var aPanes = oPaneMgr.getPaneList();
+        
+        var oScenePane = null;
+        for (var i = 0; i < aPanes.length; i++) {
+            if (aPanes[i].name == "Scene") {
+                oScenePane = aPanes[i];
+                break;
+            }
+        }
+        
+        if (oScenePane) {
+            out("Scene Pane encontrado!");
+            sResult += "Scene Pane: FOUND\n";
+            
+            // Lista propriedades da Scene Pane
+            var aProps = ["getNumChildren", "getSelectedNode", "getRootNode", 
+                         "getNumSelected", "selectAll", "deselectAll",
+                         "getScene", "getNumNodes", "getNode"];
+            
+            for (var i = 0; i < aProps.length; i++) {
+                var sProp = aProps[i];
+                try {
+                    var oVal = oScenePane[sProp];
+                    if (typeof oVal === "function") {
+                        out("  " + sProp + " = FUNCTION");
+                        sResult += sProp + "=OK\n";
+                    } else if (typeof oVal === "object" && oVal != null) {
+                        out("  " + sProp + " = OBJECT");
+                        sResult += sProp + "=OBJECT\n";
+                    } else {
+                        out("  " + sProp + " = " + typeof oVal);
+                        sResult += sProp + "=" + typeof oVal + "\n";
+                    }
+                } catch(e) {
+                    out("  " + sProp + " = ERROR: " + e);
+                }
+            }
+            
+            // Tenta obter nós da cena
+            out("\nTentando obter nós...");
+            try {
+                var nNumNodes = oScenePane.getNumNodes();
+                out("  NumNodes: " + nNumNodes);
+                sResult += "NumNodes: " + nNumNodes + "\n";
+            } catch(e) {
+                out("  getNumNodes ERROR: " + e);
+            }
+            
+            try {
+                var nNumChildren = oScenePane.getNumChildren();
+                out("  NumChildren: " + nNumChildren);
+                sResult += "NumChildren: " + nNumChildren + "\n";
+            } catch(e) {
+                out("  getNumChildren ERROR: " + e);
+            }
+            
+        } else {
+            out("Scene Pane NÃO encontrado");
+            sResult += "Scene Pane: NOT FOUND\n";
+        }
+        
+    } catch(e) {
+        out("ERROR: " + e);
+        sResult += "ERROR: " + e + "\n";
+    }
+
+    // Tenta acessar cena via DzFile
+    out("\nTestando DzFile...");
+    try {
+        var oTestFile = new DzFile("C:/simulacrum_protocol/tools/daz_mcp/command.txt");
+        out("  DzFile funciona: " + oTestFile.exists());
+        sResult += "DzFile: OK\n";
+    } catch(e) {
+        out("  DzFile ERROR: " + e);
+    }
+
+    out("========================");
+    writeResult(sResult);
+
+})();

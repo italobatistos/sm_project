@@ -1,0 +1,44 @@
+/*
+ * Daz Studio Script - Teste MCP
+ * Mostra informações da cena atual
+ */
+
+var oScene = App.getScene();
+var oFigures = oScene.getRootFigureList();
+var oCameras = oScene.getCameraList();
+var oLights = oScene.getLightList();
+
+App.log("=== DAZ STUDIO MCP ===");
+App.log("Cena: " + oScene.getName());
+App.log("Figuras: " + oFigures.length);
+App.log("Câmeras: " + oCameras.length);
+App.log("Luzes: " + oLights.length);
+
+// Lista figuras
+if (oFigures.length > 0) {
+    for (var i = 0; i < oFigures.length; i++) {
+        App.log("  Figura " + i + ": " + oFigures[i].getName());
+    }
+}
+
+// Lista câmeras
+if (oCameras.length > 0) {
+    for (var i = 0; i < oCameras.length; i++) {
+        App.log("  Câmera " + i + ": " + oCameras[i].getName());
+    }
+}
+
+// Verifica arquivo de comando
+var sCommandFile = "C:/simulacrum_protocol/tools/daz_mcp/command.txt";
+var oFile = new DzFile(sCommandFile);
+
+if (oFile.exists() && oFile.open(DzFile.ReadOnly)) {
+    var sCommand = oFile.gets();
+    oFile.close();
+    oFile.remove();
+    App.log("Comando encontrado: " + sCommand);
+} else {
+    App.log("Nenhum comando pendente");
+}
+
+App.log("======================");

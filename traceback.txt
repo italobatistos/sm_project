@@ -1,0 +1,89 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "game/screens_avancadas.rpy", line 252, in execute
+    screen save():
+  File "game/screens_avancadas.rpy", line 252, in execute
+    screen save():
+  File "game/screens_avancadas.rpy", line 264, in execute
+    grid 3 3 xalign 0.5 yalign 0.5 spacing 20:
+  File "game/screens_avancadas.rpy", line 265, in execute
+    for i in range(1, 10):
+  File "game/screens_avancadas.rpy", line 266, in execute
+    $ slot = gerenciador_save.get_slot(i)
+  File "game/screens_avancadas.rpy", line 266, in <module>
+    $ slot = gerenciador_save.get_slot(i)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^   
+AttributeError: 'GerenciadorSave' object has no attribute 'get_slot'
+
+-- Full Traceback ------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "renpy/common/_layout/screen_load_save.rpym", line 35, in script
+    $ ui.interact()
+  File "renpy/ast.py", line 1193, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1276, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/common/_layout/screen_load_save.rpym", line 35, in <module>
+    $ ui.interact()
+      ~~~~~~~~~~~^^
+  File "renpy/ui.py", line 306, in interact
+    rv = renpy.game.interface.interact(roll_forward=roll_forward, **kwargs)
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/core.py", line 2163, in interact
+    repeat, rv = self.interact_core(
+                 ~~~~~~~~~~~~~~~~~~^
+        preloads=preloads,
+        ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "renpy/display/core.py", line 2709, in interact_core
+    root_widget.visit_all(lambda d: d.per_interact())
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "renpy/display/displayable.py", line 460, in visit_all
+    d.visit_all(callback, seen)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+[Previous line repeated 1 more time]
+  File "renpy/display/screen.py", line 503, in visit_all
+    callback(self)
+    ~~~~~~~~^^^^^^
+  File "renpy/display/core.py", line 2709, in <lambda>
+    root_widget.visit_all(lambda d: d.per_interact())
+                                    ~~~~~~~~~~~~~~^^ 
+  File "renpy/display/screen.py", line 514, in per_interact
+    self.update()
+    ~~~~~~~~~~~^^
+  File "renpy/display/screen.py", line 715, in update
+    self.screen.function(**self.scope)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "game/screens_avancadas.rpy", line 252, in execute
+    screen save():
+  File "game/screens_avancadas.rpy", line 252, in execute
+    screen save():
+  File "game/screens_avancadas.rpy", line 264, in execute
+    grid 3 3 xalign 0.5 yalign 0.5 spacing 20:
+  File "game/screens_avancadas.rpy", line 265, in execute
+    for i in range(1, 10):
+  File "game/screens_avancadas.rpy", line 266, in execute
+    $ slot = gerenciador_save.get_slot(i)
+  File "game/screens_avancadas.rpy", line 266, in <module>
+    $ slot = gerenciador_save.get_slot(i)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^   
+AttributeError: 'GerenciadorSave' object has no attribute 'get_slot'
+
+Windows-10-10.0.19044-SP0 AMD64
+Ren'Py 8.5.3.26051504
+Simulacrum Protocol 0.1.0
+Fri Jun 19 22:55:01 2026

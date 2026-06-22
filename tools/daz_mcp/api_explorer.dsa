@@ -1,0 +1,85 @@
+/*
+ * Daz Studio 6 Script - API Explorer
+ * Descobre quais funções estão disponíveis
+ */
+
+(function(){
+
+    function out(msg) {
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        }
+    }
+
+    function writeResult(msg) {
+        var oFile = new DzFile("C:/simulacrum_protocol/tools/daz_mcp/result.txt");
+        if (oFile.open(DzFile.WriteOnly)) {
+            oFile.write(msg);
+            oFile.close();
+        }
+    }
+
+    out("=== API EXPLORER ===");
+    var sResult = "";
+
+    // Testa propriedades do App
+    out("Testando App...");
+    var aAppProps = ["getScene", "getSceneMgr", "getStyle", "getScriptsPath", "getActionMgr", "getRenderMgr", "getCallBackMgr"];
+    for (var i = 0; i < aAppProps.length; i++) {
+        var sProp = aAppProps[i];
+        try {
+            var oVal = App[sProp];
+            if (typeof oVal === "function") {
+                out("App." + sProp + " = FUNCTION");
+                sResult += "App." + sProp + "=OK\n";
+            } else if (typeof oVal === "object" && oVal != null) {
+                out("App." + sProp + " = OBJECT");
+                sResult += "App." + sProp + "=OBJECT\n";
+            } else {
+                out("App." + sProp + " = " + typeof oVal);
+                sResult += "App." + sProp + "=" + typeof oVal + "\n";
+            }
+        } catch(e) {
+            out("App." + sProp + " = ERROR: " + e);
+            sResult += "App." + sProp + "=ERROR\n";
+        }
+    }
+
+    // Testa MainWindow
+    out("Testando MainWindow...");
+    var aMWProps = ["getPaneMgr", "getActionMgr", "getUIPopUp"];
+    for (var i = 0; i < aMWProps.length; i++) {
+        var sProp = aMWProps[i];
+        try {
+            var oVal = MainWindow[sProp];
+            if (typeof oVal === "function") {
+                out("MainWindow." + sProp + " = FUNCTION");
+                sResult += "MainWindow." + sProp + "=OK\n";
+            } else {
+                out("MainWindow." + sProp + " = " + typeof oVal);
+                sResult += "MainWindow." + sProp + "=" + typeof oVal + "\n";
+            }
+        } catch(e) {
+            out("MainWindow." + sProp + " = ERROR");
+            sResult += "MainWindow." + sProp + "=ERROR\n";
+        }
+    }
+
+    // Testa Content
+    out("Testando Content...");
+    try {
+        var sPath = Content.getPath(["People"]);
+        out("Content.getPath = " + sPath);
+        sResult += "Content.getPath=OK:" + sPath + "\n";
+    } catch(e) {
+        out("Content.getPath = ERROR");
+        sResult += "Content.getPath=ERROR\n";
+    }
+
+    out("========================");
+    writeResult(sResult);
+    out("Resultado salvo");
+
+})();

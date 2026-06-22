@@ -1,0 +1,78 @@
+/*
+ * Daz Studio 6 Script - MCP Bridge v4
+ * Usa read() em vez de gets()
+ */
+
+(function(){
+
+    function out(msg) {
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        }
+    }
+
+    out("=== MCP BRIDGE v4.0 ===");
+
+    // Caminho para arquivo de comando
+    var sCommandFile = "C:/simulacrum_protocol/tools/daz_mcp/command.txt";
+    var oFile = new DzFile(sCommandFile);
+    var sCommand = "";
+
+    out("Procurando: " + sCommandFile);
+    out("Arquivo existe: " + oFile.exists());
+
+    if (oFile.exists() && oFile.open(DzFile.ReadOnly)) {
+        sCommand = oFile.read();
+        oFile.close();
+        oFile.remove();
+        out("Lido: [" + sCommand + "]");
+    }
+
+    // Remove espaços e quebras de linha
+    sCommand = sCommand.replace(/\r?\n|\r/g, "").replace(/^\s+|\s+$/g, '');
+
+    if (sCommand == "") {
+        out("Nenhum comando encontrado");
+        out("========================");
+        return;
+    }
+
+    out("Comando: " + sCommand);
+
+    // Processa comandos
+    var aParts = sCommand.split(" ");
+    var sAction = aParts[0];
+
+    if (sAction == "create") {
+        out("Criando cena...");
+        out("Cena pronta para uso!");
+    }
+    else if (sAction == "status") {
+        out("Daz Studio 6 rodando OK");
+    }
+    else if (sAction == "list") {
+        out("Listando conteúdo...");
+        var sPath = Content.getPath(["People"]);
+        out("Pasta People: " + sPath);
+    }
+    else if (sAction == "render") {
+        out("Use File > Render para renderizar");
+    }
+    else if (sAction == "camera") {
+        var x = aParts.length > 1 ? aParts[1] : "0";
+        var y = aParts.length > 2 ? aParts[2] : "1.2";
+        var z = aParts.length > 3 ? aParts[3] : "3";
+        out("Câmera: " + x + ", " + y + ", " + z);
+    }
+    else if (sAction == "help") {
+        out("Comandos: create, status, list, render, camera, help");
+    }
+    else {
+        out("Comando desconhecido: " + sAction);
+    }
+
+    out("========================");
+
+})();

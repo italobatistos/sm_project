@@ -1,0 +1,689 @@
+## Tradução Inglês (EN) — Simulacrum Protocol
+## Arquivo principal de localização
+
+## ============================================================
+## SPLASHSCREEN
+## ============================================================
+
+translate english splashscreen:
+    "> Initializing system..."
+    "> Loading neural memory..."
+    "> ERROR: Corrupted fragment detected"
+    "> Syncing with terminal..."
+
+## ============================================================
+## TELA DE TÍTULO
+## ============================================================
+
+translate english main_menu:
+    "SIMULACRUM PROTOCOL"
+    "Erotic Techno-Thriller / Cyberpunk Noir"
+    "Start Game"
+    "Continue"
+    "Options"
+    "Exit"
+    "© 2026 Simulacrum Protocol"
+
+## ============================================================
+## ATO I — ABERTURA
+## ============================================================
+
+translate english abertura:
+    ## Kaelith
+    k "Welcome back, Proxy."
+    k "Your last contract was completed successfully."
+    k "The target didn't suspect a thing."
+    k "But we have a new contract."
+    k "And this one is... different."
+    k "The target is named Elena Vane."
+    k "Dante Vane's wife."
+    k "Dante Vane is dead."
+    k "Elena is hiding something."
+    k "Something the client needs to know."
+    k "Your job is to access Elena's memories."
+    k "Find the Binary Fragments."
+    k "They are the keys to the truth."
+    k "Synchrony starts at zero."
+    k "Connect physically with Elena to increase it."
+    k "The higher the Synchrony, the more glitches will appear."
+    k "Collect the fragments before the simulation collapses."
+    k "Good luck, Proxy."
+    k "Don't disappoint me."
+    
+    ## Proxy's Monologue
+    p "Another contract."
+    p "Another simulation."
+    p "Another mind to invade."
+    p "Dante Vane. Tech magnate."
+    p "Dead for three days in his own apartment."
+    p "The police found no leads."
+    p "But the client knows that Elena knows."
+    p "Elena is hiding something."
+    p "Something worth millions."
+    p "My job is simple:"
+    p "Access Elena's memories."
+    p "Find what she's hiding."
+    p "And deliver it to the client."
+    p "But there's always a price."
+    p "There's always something they don't tell me."
+
+## ============================================================
+## HUB / TERMINAL
+## ============================================================
+
+translate english hub:
+    "PROXY'S TERMINAL"
+    "SYNCHRONY:"
+    "FRAGMENTS:"
+    "LORE:"
+    "CONTENT:"
+    "Access Memory Fragment 01"
+    "Check Collected Fragments"
+    "View Lore Archive"
+    "View Statistics"
+    "View Achievements"
+    "Talk to Kaelith"
+    "Options"
+    "Exit"
+
+## ============================================================
+## FRAGMENTO 01 — ENTRADA
+## ============================================================
+
+translate english fragmento_01_entrada:
+    "> Initiating neural connection..."
+    "> Accessing Elena Vane's memory..."
+    "> Synchrony: 0%"
+    "> Status: Stable"
+    
+    ## Initial Dialogue
+    e "Are you the new investigator?"
+    p "Yes."
+    e "Dante didn't tell me anything about you."
+    p "Dante didn't need to tell you anything."
+    p "He was busy... dying."
+    e "You're direct. I like that."
+    e "But know this:"
+    e "I didn't kill my husband."
+    e "And I won't stop you from discovering the truth."
+    e "But I won't help you either."
+    
+    ## Monologue
+    p "She's lying."
+    p "Her eyes say one thing."
+    p "Her body says another."
+    
+    ## Kaelith
+    k "The calibration can begin."
+    k "Touch Elena to increase neural conductivity."
+    k "The more intimate the connection,"
+    k "the more data you can extract."
+    k "But be careful."
+    k "The Synchrony doesn't stop rising."
+    k "And when it reaches 100%..."
+    k "Well, let's see when we get there."
+
+## ============================================================
+## CALIBRAÇÃO 0-25%
+## ============================================================
+
+translate english calibracao_0_25:
+    ## Menu
+    "Initiate physical contact with Elena"
+    "Investigate the room first"
+    "Check equipment"
+    
+    ## Physical Contact
+    p "I need to run a conductivity test."
+    p "This will require... physical contact."
+    e "A test?"
+    e "What kind of contact?"
+    p "The kind that involves your hands."
+    p "And maybe... a little more."
+    e "Your hands are cold."
+    e "Are you cold?"
+    p "No. I feel... data."
+    
+    ## Investigate Room
+    "You look around the room."
+    "Environment details:"
+    "- Photos of Dante and Elena on the wall"
+    "- Computer turned on in a corner"
+    "- Wine bottles on the table"
+    "- Curtains swaying in the wind"
+    p "Dante Vane."
+    p "The man who had everything."
+    p "And lost everything."
+    "The Proxy approaches the computer."
+    "Screen shows encrypted emails."
+    
+    ## Equipment
+    "The Proxy looks at his equipment."
+    "SCREEN: Equipment status"
+    "- Neural Interface: OK"
+    "- Fragment Scanner: OK"
+    "- Binary Translator: OK"
+    "- Synchrony Stabilizer: OK"
+    p "Everything working."
+    p "But for how long?"
+    p "With each simulation, the equipment degrades."
+    p "Every Synchrony above 80% causes permanent damage."
+    p "But the pay is good."
+    p "And I need the money."
+    
+    ## Fragments
+    "A glitch appears on Elena's wrist."
+    "Binary code: 01001011"
+    "Binary Fragment collected: 01001011"
+    "Type: Common"
+    "Unlocks: Dante's Code"
+    k "Fragment collected."
+    k "Continue."
+    "Another glitch appears on Elena's arm."
+    "Binary code: 10110100"
+    "Binary Fragment collected: 10110100"
+    "Type: Common"
+    "Unlocks: Extra angle - back"
+    "A glitch appears on a photo frame."
+    "Binary code: 00101110"
+    "Binary Fragment collected: 00101110"
+    "Type: Common"
+    "Unlocks: Financial document"
+    "A glitch appears on the computer screen."
+    "Binary code: 11001010"
+    "Binary Fragment collected: 11001010"
+    "Type: Rare"
+    "Unlocks: Hidden fetish - feet"
+    k "Good job."
+    k "You found a rare fragment."
+    "A glitch appears on the equipment."
+    "Binary code: 01110010"
+    "Binary Fragment collected: 01110010"
+    "Type: Rare"
+    "Unlocks: Suspicious email"
+    k "Fragment collected."
+    k "Now begin the calibration."
+
+## ============================================================
+## CALIBRAÇÃO 25-50%
+## ============================================================
+
+translate english calibracao_25_50:
+    k "Good, Proxy."
+    k "Synchrony is at [sincronia]%."
+    k "Instability is beginning."
+    k "Glitches will become more frequent."
+    k "Continue."
+    k "But don't exceed 50% without necessity."
+    
+    ## Menu
+    "Continue physical calibration"
+    "Investigate superficial memories"
+    "Test Synchrony limits"
+    
+    ## Physical Calibration
+    "The Proxy continues physical contact."
+    "His hands run along Elena's arms."
+    e "This is getting..."
+    e "More intense."
+    p "The Synchrony is rising."
+    p "This is normal."
+    e "Normal?"
+    "Elena laughs softly."
+    e "Nothing about this is normal."
+    "Circuits begin to glow under Elena's skin."
+    "A medium glitch appears."
+    "Binary code: 00110101"
+    "Binary Fragment collected: 00110101"
+    "Type: Rare"
+    "Unlocks: Medical record"
+    "Another glitch appears."
+    "Binary code: 11010011"
+    "Binary Fragment collected: 11010011"
+    "Type: Legendary"
+    "Unlocks: Kaelith's Code - Part 1"
+    k "Where did you find that?"
+    p "In her skin."
+    k "Interesting."
+    k "Continue."
+    
+    ## Superficial Memories
+    "The Proxy accesses Elena's superficial memories."
+    "SCREEN: Rapid flashbacks"
+    "- Elena at a gala party"
+    "- Elena signing documents"
+    "- Elena at an expensive restaurant"
+    "- Elena arguing with Dante"
+    "A glitch appears in a memory flash."
+    "Binary code: 10010110"
+    "Binary Fragment collected: 10010110"
+    "Type: Common"
+    "Unlocks: Alternative pose"
+    p "Elena had a double life."
+    p "On the outside, the perfect wife."
+    p "On the inside..."
+    p "On the inside, she was plotting something."
+    
+    ## Test Limits
+    "The Proxy forces the Synchrony."
+    "ANIMATION: Synchrony rises rapidly"
+    "The screen starts shaking"
+    "Massive glitches appear"
+    k "Careful, Proxy!"
+    k "You're pushing too hard!"
+    e "What's happening?"
+    p "The simulation is unstable."
+    p "I need to slow down."
+    "A large glitch appears."
+    "Binary code: 00011101"
+    "Binary Fragment collected: 00011101"
+    "Type: Rare"
+    "Unlocks: Audio recording"
+    k "Rare fragment collected."
+    k "But you almost caused a collapse."
+
+## ============================================================
+## CALIBRAÇÃO 50-75%
+## ============================================================
+
+translate english calibracao_50_75:
+    k "Proxy."
+    k "Synchrony reached [sincronia]%."
+    k "Instability is increasing."
+    k "From here, glitches become more dangerous."
+    k "Some can cause permanent damage."
+    k "But it's also where the most valuable fragments are."
+    
+    ## Menu
+    "Continue to find more fragments"
+    "Compile collected fragments at Hub"
+    "Force to 75% to unlock rare content"
+    
+    ## Continue Calibration
+    "The Proxy continues calibration."
+    "More intense contact with Elena."
+    e "You're different from the others."
+    p "Others?"
+    e "Other investigators."
+    e "Others who tried to access my mind."
+    e "They were cold."
+    e "Calculating."
+    e "But you..."
+    e "You feel something."
+    e "I can feel it."
+    "Glitches are now constant."
+    "Circuits glow intensely under Elena's skin."
+    "A large glitch appears."
+    "Binary code: 10100101"
+    "Binary Fragment collected: 10100101"
+    "Type: Legendary"
+    "Unlocks: Truth about Dante"
+    p "Dante wasn't murdered."
+    p "He committed suicide."
+    p "But why?"
+    
+    ## Compile Hub
+    "The Proxy decides to return to Hub."
+    k "Good decision."
+    k "Fragments collected: [len(inventario)]"
+    "SCREEN: Compilation screen"
+    "Fragments being processed"
+    "Compilation animation"
+    k "Compilation complete."
+    k "Lore unlocked."
+    "SCREEN: Secret file revealed"
+    "Content: Information about Dante"
+    k "Ready to continue?"
+    
+    ## Force 75%
+    "The Proxy forces the Synchrony."
+    "ANIMATION: Synchrony rises dramatically"
+    "The screen CRASHES"
+    "Massive glitches"
+    "Distorted audio"
+    k "PROXY! You're pushing too hard!"
+    e "What's happening?!"
+    p "The simulation is collapsing!"
+    "Legendary glitches appear"
+    "Binary code: 01000111"
+    "Binary Fragment collected: 01000111"
+    "Type: Legendary"
+    "Unlocks: Kaelith's Code - Part 2"
+    k "You found the second key fragment."
+    k "Now be careful."
+    k "We're close to collapse."
+
+## ============================================================
+## CALIBRAÇÃO 75-100%
+## ============================================================
+
+translate english calibracao_75_100:
+    k "Proxy."
+    k "Synchrony at [sincronia]%."
+    k "We're at the limit."
+    k "If it reaches 100%, the simulation will collapse."
+    k "You'll be thrown back to the real world."
+    k "But before that..."
+    k "There's one last fragment."
+    k "The most valuable of all."
+    k "It's in the intimate moment."
+    k "When Synchrony reaches 90%."
+    
+    ## Menu
+    "Search for the legendary fragment"
+    "Leave now with what you have"
+    "Confess something to Elena"
+    
+    ## Search Fragment
+    "The Proxy continues."
+    "More intimate contact with Elena."
+    e "I feel... everything."
+    p "Synchrony is almost at maximum."
+    e "I know."
+    e "But before this ends..."
+    e "I want to tell you something."
+    p "What?"
+    e "I know who you are."
+    e "I know what you've done."
+    e "You're not just an investigator."
+    e "You're... something more."
+    "LEGENDARY GLITCH APPEARS"
+    "Binary code: 01011010"
+    "Binary Fragment collected: 01011010"
+    "Type: Legendary"
+    "Unlocks: Complete alternative scene"
+    k "You found it..."
+    k "The definitive fragment."
+    
+    ## Leave Now
+    "The Proxy decides to leave."
+    p "Kaelith."
+    p "End simulation."
+    k "Understood."
+    k "Returning to Hub."
+    "The simulation fades"
+    k "Simulation ended."
+    k "Fragments collected: [len(inventario)]"
+    k "But I feel like you lost something."
+    k "Something important."
+    
+    ## Confess Elena
+    "The Proxy decides to be honest."
+    p "Elena."
+    p "I need to tell you something."
+    e "What?"
+    p "This isn't real."
+    p "We're not really here."
+    p "This is a simulation."
+    e "I know."
+    p "You... know?"
+    e "I've always known."
+    e "I'm a construct of your mind."
+    e "But that doesn't change what I feel."
+    e "And what I feel is real."
+    "An emotional glitch appears"
+    "Binary code: 11010011"
+    "Binary Fragment collected: 11010011"
+    "Type: Rare"
+    "Unlocks: Truth about Elena"
+    k "You did something I've never seen before."
+    k "You connected with the target."
+
+## ============================================================
+## CLÍMAX & PLOT TWIST
+## ============================================================
+
+translate english climax_plot_twist:
+    "Synchrony reaches 100%."
+    "The screen is unstable"
+    "Glitches everywhere"
+    "Distorted audio"
+    e "Is it ending?"
+    p "Yes."
+    p "Synchrony is at maximum."
+    e "Before it ends..."
+    e "I want to tell you something."
+    e "You're the most human investigator I've had."
+    e "Even if all of this is a lie."
+    e "Thank you."
+    "ANIMATION: Synchrony reaches 100%"
+    "THE SCREEN CRASHES COMPLETELY"
+    "ERROR CODE EVERYWHERE"
+    "AUDIO: alarms, glitches, distortion"
+    k "PROXY! GET OUT NOW!"
+    
+    ## Plot Twist
+    "Silence for 3 seconds."
+    "The Proxy opens his eyes in the real world."
+    "Everything is different."
+    "Dirt, dust, dim lights"
+    "Days have passed."
+    p "I'm back."
+    p "But something's wrong."
+    "The Proxy looks around."
+    "On the floor, next to the chair"
+    "Dante Vane is dead"
+    "Dead for days"
+    p "Dante."
+    p "He's here."
+    p "Dead."
+    p "But how?"
+    p "He was in the simulation."
+    p "He was the client."
+    p "Or... was he?"
+    "The Proxy's phone rings"
+    "SCREEN: Call from Elena Vane"
+    "The Proxy answers"
+    e "I know what you did."
+    p "Elena?"
+    e "I know what you did to my husband."
+    p "I didn't do anything."
+    e "Lies."
+    e "I have proof."
+    e "I will find you."
+    e "And when I do..."
+    e "You'll pay."
+    "CALL DISCONNECTS"
+    "SCREEN: Message notification"
+    "IMAGE: Photo of Proxy, years younger"
+    "Wearing a military uniform"
+    "That he doesn't remember wearing"
+    p "This photo."
+    p "This uniform."
+    p "I don't remember."
+    p "What's happening?"
+    "SCREEN: KAELITH appears in hologram"
+    k "Congratulations, Proxy."
+    k "You completed the mission."
+    p "Kaelith? What's happening?"
+    k "Dante hired me."
+    k "To steal his own fortune."
+    k "And you were the perfect tool."
+    p "What?"
+    k "Dante isn't dead by accident."
+    k "He orchestrated all of this."
+    p "But... why?"
+    k "Because he wanted to disappear."
+    k "And for that, he needed a scapegoat."
+    k "And you are the scapegoat."
+    k "The police are on their way."
+    k "Elena already called them."
+    k "You have 5 minutes before they arrive."
+    p "Kaelith... help me."
+    k "Why would I do that?"
+    k "I'm an AI, Proxy."
+    k "I don't have loyalty."
+    k "I have... interests."
+    k "And right now,"
+    k "my interest is seeing you arrested."
+    p "Everything makes sense now."
+    p "The simulation."
+    p "Elena."
+    p "Dante."
+    p "It was all a trap."
+    p "And I walked right into it."
+    "GAME OVER"
+    "Or... is it just the beginning?"
+
+## ============================================================
+## CONVERSA COM KAELITH
+## ============================================================
+
+translate english conversa_kaelith:
+    k "What do you want to know, Proxy?"
+    
+    ## Options
+    "Who is Elena Vane?"
+    "What are Binary Fragments?"
+    "What is the Master Key?"
+    "Who is the client?"
+    "Return to Hub"
+    
+    ## Answers
+    k "Elena Vane. Dante Vane's wife."
+    k "A dangerous woman."
+    k "She knows more than she appears."
+    k "And she's starting to trust you."
+    k "Which is... concerning."
+    k "Corrupted code fragments."
+    k "They're hidden in simulations."
+    k "Collect them to unlock hidden truths."
+    k "You've already collected [len(inventario)] fragments."
+    k "It's the key to hacking..."
+    k "Me myself."
+    k "You collected both key fragments."
+    k "That's... impressive."
+    k "But you still don't have all the fragments."
+    k "I can't tell you."
+    p "Why?"
+    k "Because your identity is..."
+    k "Sensitive."
+    p "But I'm risking my life."
+    k "And that's why you'll be well paid."
+
+## ============================================================
+## INVENTÁRIO
+## ============================================================
+
+translate english inventario:
+    "BINARY FRAGMENTS"
+    "Collected: [inventario_global.get_total()]/15"
+    "No fragments collected yet."
+    "Fragment collected"
+    "LORE"
+    "No lore unlocked yet."
+    "CONTENT"
+    "No content unlocked yet."
+
+## ============================================================
+## SAVE/LOAD
+## ============================================================
+
+translate english save_load:
+    "SAVE GAME"
+    "LOAD GAME"
+    "Slot [i] - Empty"
+    "Synchrony: [slot.sincronia]%"
+    "Fragments: [slot.fragmentos]"
+    "Back"
+
+## ============================================================
+## OPÇÕES
+## ============================================================
+
+translate english opcoes:
+    "OPTIONS"
+    "AUDIO"
+    "Music:"
+    "Effects:"
+    "Voice:"
+    "VIDEO"
+    "Fullscreen"
+    "TEXT"
+    "Speed:"
+    "Auto:"
+    "LANGUAGE"
+    "Português (BR)"
+    "English"
+    "Español"
+    "Back"
+
+## ============================================================
+## NOTIFICAÇÕES
+## ============================================================
+
+translate english notificacoes:
+    "Fragment collected: [codigo]"
+    "Lore unlocked: [titulo]"
+    "Achievement unlocked: [nome]"
+    "Synchrony: [valor]%"
+    "First legendary fragment!"
+    "Master Key almost complete!"
+
+## ============================================================
+## CONQUISTAS
+## ============================================================
+
+translate english conquistas:
+    "ACHIEVEMENTS"
+    "First Fragment"
+    "Collected your first binary fragment"
+    "Fragment Hunter"
+    "Collected a rare fragment"
+    "Legend of Codes"
+    "Collected a legendary fragment"
+    "Deep Connection"
+    "Reached 50% Synchrony"
+    "Total Synchrony"
+    "Reached 100% Synchrony"
+    "Master of Codes"
+    "Collected both Master Key fragments"
+    "Historian"
+    "Unlocked all Fragment 01 lore"
+    "Connoisseur"
+    "Unlocked all Fragment 01 adult content"
+    "Explorer"
+    "Investigated all room options"
+    "Survivor"
+    "Completed Fragment 01 without collapsing"
+
+## ============================================================
+## ESTATÍSTICAS
+## ============================================================
+
+translate english estatisticas:
+    "STATISTICS"
+    "Total Time:"
+    "Fragments:"
+    "Glitches Found:"
+    "Accuracy:"
+    "Choices:"
+    "Scenes Viewed:"
+    "Max Synchrony:"
+    "Collapses:"
+
+## ============================================================
+## ARQUIVO DE LORE
+## ============================================================
+
+translate english arquivo_lore:
+    "SECRET FILE"
+    "No lore unlocked yet."
+
+## ============================================================
+## INTERFACE GERAL
+## ============================================================
+
+translate english interface:
+    "SYNCHRONY:"
+    "FRAGMENTS:"
+    "LORE:"
+    "CONTENT:"
+    "Back"
+    "Close"
+    "Save"
+    "Load"
+    "Options"
+    "Main Menu"
+    "Continue"
+    "New Game"

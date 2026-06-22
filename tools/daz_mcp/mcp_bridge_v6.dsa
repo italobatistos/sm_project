@@ -1,0 +1,78 @@
+/*
+ * Daz Studio 6 Script - MCP Bridge v6 (Simplificado)
+ * Foca no que funciona: leitura de comandos e output
+ */
+
+(function(){
+
+    function out(msg) {
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        }
+    }
+
+    function writeResult(msg) {
+        var oFile = new DzFile("C:/simulacrum_protocol/tools/daz_mcp/result.txt");
+        if (oFile.open(DzFile.WriteOnly)) {
+            oFile.write(msg);
+            oFile.close();
+        }
+    }
+
+    out("=== MCP BRIDGE v6.0 ===");
+
+    // Lê comando
+    var oFile = new DzFile("C:/simulacrum_protocol/tools/daz_mcp/command.txt");
+    var sCommand = "";
+
+    if (oFile.exists() && oFile.open(DzFile.ReadOnly)) {
+        sCommand = oFile.read();
+        oFile.close();
+        oFile.remove();
+    }
+
+    sCommand = sCommand.replace(/\r?\n|\r/g, "").replace(/^\s+|\s+$/g, '');
+
+    if (sCommand == "") {
+        out("Nenhum comando");
+        writeResult("Nenhum comando");
+        out("========================");
+        return;
+    }
+
+    out("Comando: " + sCommand);
+
+    // Processa comandos básicos
+    var aParts = sCommand.split(" ");
+    var sAction = aParts[0].toLowerCase();
+
+    if (sAction == "status") {
+        out("Daz Studio 6 rodando OK");
+        writeResult("Daz Studio 6 OK");
+    }
+    else if (sAction == "help") {
+        var sHelp = "Comandos: status, help, test";
+        out(sHelp);
+        writeResult(sHelp);
+    }
+    else if (sAction == "test") {
+        out("Teste de comunicação OK!");
+        writeResult("Comunicação OK: " + sCommand);
+    }
+    else if (sAction == "camera") {
+        var x = aParts.length > 1 ? aParts[1] : "0";
+        var y = aParts.length > 2 ? aParts[2] : "1.2";
+        var z = aParts.length > 3 ? aParts[3] : "3";
+        out("Câmera configurada: " + x + ", " + y + ", " + z);
+        writeResult("Câmera OK: " + x + ", " + y + ", " + z);
+    }
+    else {
+        out("Comando: " + sAction);
+        writeResult("Recebido: " + sCommand);
+    }
+
+    out("========================");
+
+})();

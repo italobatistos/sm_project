@@ -1,0 +1,689 @@
+## Tradução Espanhol (ES) — Simulacrum Protocol
+## Arquivo principal de localização
+
+## ============================================================
+## SPLASHSCREEN
+## ============================================================
+
+translate spanish splashscreen:
+    "> Inicializando sistema..."
+    "> Cargando memoria neural..."
+    "> ERROR: Fragmento corrupto detectado"
+    "> Sincronizando con terminal..."
+
+## ============================================================
+## TELA DE TÍTULO
+## ============================================================
+
+translate spanish main_menu:
+    "SIMULACRUM PROTOCOL"
+    "Techno-Thriller Erótico / Cyberpunk Noir"
+    "Iniciar Juego"
+    "Continuar"
+    "Opciones"
+    "Salir"
+    "© 2026 Simulacrum Protocol"
+
+## ============================================================
+## ATO I — ABERTURA
+## ============================================================
+
+translate spanish abertura:
+    ## Kaelith
+    k "Bienvenido de vuelta, Proxy."
+    k "Tu último contrato se completó con éxito."
+    k "El objetivo no sospechó nada."
+    k "Pero tenemos un nuevo contrato."
+    k "Y este es... diferente."
+    k "El objetivo se llama Elena Vane."
+    k "Esposa de Dante Vane."
+    k "Dante Vane está muerto."
+    k "Elena está ocultando algo."
+    k "Algo que el cliente necesita saber."
+    k "Tu trabajo es acceder a los recuerdos de Elena."
+    k "Encuentra los Fragmentos Binarios."
+    k "Son las llaves de la verdad."
+    k "La Sincronía comienza en cero."
+    k "Conéctate físicamente con Elena para aumentarla."
+    k "Cuanto mayor sea la Sincronía, más glitches aparecerán."
+    k "Recolecta los fragmentos antes de que la simulación colapse."
+    k "Buena suerte, Proxy."
+    k "No me decepciones."
+    
+    ## Monólogo del Proxy
+    p "Otro contrato."
+    p "Otra simulación."
+    p "Otra mente para invadir."
+    p "Dante Vane. Magnate de la tecnología."
+    p "Muerto hace tres días en su propio apartamento."
+    p "La policía no encontró pistas."
+    p "Pero el cliente sabe que Elena sabe."
+    p "Elena está ocultando algo."
+    p "Algo que vale millones."
+    p "Mi trabajo es simple:"
+    p "Acceder a los recuerdos de Elena."
+    p "Encontrar lo que está ocultando."
+    p "Y entregarlo al cliente."
+    p "Pero siempre hay un precio."
+    p "Siempre hay algo que no me dicen."
+
+## ============================================================
+## HUB / TERMINAL
+## ============================================================
+
+translate spanish hub:
+    "TERMINAL DEL PROXY"
+    "SINCRONÍA:"
+    "FRAGMENTOS:"
+    "LORE:"
+    "CONTENIDO:"
+    "Acceder al Fragmento de Memoria 01"
+    "Verificar Fragmentos Recogidos"
+    "Ver Archivo de Lore"
+    "Ver Estadísticas"
+    "Ver Logros"
+    "Hablar con Kaelith"
+    "Opciones"
+    "Salir"
+
+## ============================================================
+## FRAGMENTO 01 — ENTRADA
+## ============================================================
+
+translate spanish fragmento_01_entrada:
+    "> Iniciando conexión neural..."
+    "> Accediendo a la memoria de Elena Vane..."
+    "> Sincronía: 0%"
+    "> Estado: Estable"
+    
+    ## Diálogo inicial
+    e "¿Eres el nuevo investigador?"
+    p "Sí."
+    e "Dante no me dijo nada sobre ti."
+    p "Dante no necesitaba decirte nada."
+    p "Estaba ocupado... muriendo."
+    e "Eres directo. Me gusta eso."
+    e "Pero sabe una cosa:"
+    e "No maté a mi marido."
+    e "Y no te impediré descubrir la verdad."
+    e "Pero tampoco te ayudaré."
+    
+    ## Monólogo
+    p "Está mintiendo."
+    p "Sus ojos dicen una cosa."
+    p "Su cuerpo dice otra."
+    
+    ## Kaelith
+    k "La calibración puede comenzar."
+    k "Toca a Elena para aumentar la conductividad neural."
+    k "Cuanto más íntima sea la conexión,"
+    k "más datos podrás extraer."
+    k "Pero ten cuidado."
+    k "La Sincronía no para de subir."
+    k "Y cuando alcance el 100%..."
+    k "Bueno, veremos cuándo lleguemos allí."
+
+## ============================================================
+## CALIBRAÇÃO 0-25%
+## ============================================================
+
+translate spanish calibracao_0_25:
+    ## Menu
+    "Iniciar contacto físico con Elena"
+    "Investigar la habitación primero"
+    "Revisar equipo"
+    
+    ## Contacto físico
+    p "Necesito hacer una prueba de conductividad."
+    p "Esto requiere... contacto físico."
+    e "¿Una prueba?"
+    e "¿Qué tipo de contacto?"
+    p "El tipo que involucra tus manos."
+    p "Y quizás... un poco más."
+    e "Tus manos están frías."
+    e "¿Tienes frío?"
+    p "No. Siento... datos."
+    
+    ## Investigar habitación
+    "Miras alrededor de la habitación."
+    "Detalles del ambiente:"
+    "- Fotos de Dante y Elena en la pared"
+    "- Computadora encendida en una esquina"
+    "- Botellas de vino sobre la mesa"
+    "- Cortinas ondeando con el viento"
+    p "Dante Vane."
+    p "El hombre que lo tenía todo."
+    p "Y que lo perdió todo."
+    "El Proxy se acerca a la computadora."
+    "Pantalla muestra emails encriptados."
+    
+    ## Equipo
+    "El Proxy mira su equipo."
+    "PANTALLA: Estado del equipo"
+    "- Interfaz Neural: OK"
+    "- Escáner de Fragmentos: OK"
+    "- Traductor Binario: OK"
+    "- Estabilizador de Sincronía: OK"
+    p "Todo funciona."
+    p "¿Pero por cuánto tiempo?"
+    p "Con cada simulación, el equipo se degrada."
+    p "Cada Sincronía arriba del 80% causa daños permanentes."
+    p "Pero la paga es buena."
+    p "Y necesito el dinero."
+    
+    ## Fragmentos
+    "Un glitch aparece en la muñeca de Elena."
+    "Código binario: 01001011"
+    "Fragmento Binario recolectado: 01001011"
+    "Tipo: Común"
+    "Desbloquea: Código de Dante"
+    k "Fragmento recolectado."
+    k "Continúa."
+    "Otro glitch aparece en el brazo de Elena."
+    "Código binario: 10110100"
+    "Fragmento Binario recolectado: 10110100"
+    "Tipo: Común"
+    "Desbloquea: Ángulo extra - espalda"
+    "Un glitch aparece en el marco de una foto."
+    "Código binario: 00101110"
+    "Fragmento Binario recolectado: 00101110"
+    "Tipo: Común"
+    "Desbloquea: Documento financiero"
+    "Un glitch aparece en la pantalla de la computadora."
+    "Código binario: 11001010"
+    "Fragmento Binario recolectado: 11001010"
+    "Tipo: Raro"
+    "Desbloquea: Fetiche oculto - pies"
+    k "Buen trabajo."
+    k "Encontraste un fragmento raro."
+    "Un glitch aparece en el equipo."
+    "Código binario: 01110010"
+    "Fragmento Binario recolectado: 01110010"
+    "Tipo: Raro"
+    "Desbloquea: Email sospechoso"
+    k "Fragmento recolectado."
+    k "Ahora comienza la calibración."
+
+## ============================================================
+## CALIBRAÇÃO 25-50%
+## ============================================================
+
+translate spanish calibracao_25_50:
+    k "Bien, Proxy."
+    k "La Sincronía está en [sincronia]%."
+    k "La inestabilidad está comenzando."
+    k "Los glitches serán más frecuentes."
+    k "Continúa."
+    k "Pero no excedas el 50% sin necesidad."
+    
+    ## Menu
+    "Continuar la calibración física"
+    "Investigar memorias superficiales"
+    "Probar los límites de la Sincronía"
+    
+    ## Calibración física
+    "El Proxy continúa el contacto físico."
+    "Sus manos recorren los brazos de Elena."
+    e "Esto se está poniendo..."
+    e "Más intenso."
+    p "La Sincronía está subiendo."
+    p "Esto es normal."
+    e "¿Normal?"
+    "Elena ríe suavemente."
+    e "Nada de esto es normal."
+    "Circuitos comienzan a brillar bajo la piel de Elena."
+    "Un glitch mediano aparece."
+    "Código binario: 00110101"
+    "Fragmento Binario recolectado: 00110101"
+    "Tipo: Raro"
+    "Desbloquea: Registro médico"
+    "Otro glitch aparece."
+    "Código binario: 11010011"
+    "Fragmento Binario recolectado: 11010011"
+    "Tipo: Legendario"
+    "Desbloquea: Código de Kaelith - Parte 1"
+    k "¿Dónde encontraste eso?"
+    p "En su piel."
+    k "Interesante."
+    k "Continúa."
+    
+    ## Memorias superficiales
+    "El Proxy accede a memorias superficiales de Elena."
+    "PANTALLA: Flashbacks rápidos"
+    "- Elena en una gala"
+    "- Elena firmando documentos"
+    "- Elena en un restaurante caro"
+    "- Elena discutiendo con Dante"
+    "Un glitch aparece en un flash de memoria."
+    "Código binario: 10010110"
+    "Fragmento Binario recolectado: 10010110"
+    "Tipo: Común"
+    "Desbloquea: Pose alternativa"
+    p "Elena tenía una vida doble."
+    p "Por fuera, la esposa perfecta."
+    p "Por dentro..."
+    p "Por dentro, estaba tramando algo."
+    
+    ## Probar límites
+    "El Proxy fuerza la Sincronía."
+    "ANIMACIÓN: La Sincronía sube rápidamente"
+    "La pantalla comienza a temblar"
+    "Glitches masivos aparecen"
+    k "¡Cuidado, Proxy!"
+    k "¡Estás forzando demasiado!"
+    e "¿Qué está pasando?"
+    p "La simulación es inestable."
+    p "Necesito desacelerar."
+    "Un glitch grande aparece."
+    "Código binario: 00011101"
+    "Fragmento Binario recolectado: 00011101"
+    "Tipo: Raro"
+    "Desbloquea: Grabación de audio"
+    k "Fragmento raro recolectado."
+    k "Pero casi causaste un colapso."
+
+## ============================================================
+## CALIBRAÇÃO 50-75%
+## ============================================================
+
+translate spanish calibracao_50_75:
+    k "Proxy."
+    k "La Sincronía alcanzó [sincronia]%."
+    k "La inestabilidad está aumentando."
+    k "De aquí en adelante, los glitches son más peligrosos."
+    k "Algunos pueden causar daños permanentes."
+    k "Pero también es donde están los fragmentos más valiosos."
+    
+    ## Menu
+    "Continuar para encontrar más fragmentos"
+    "Compilar fragmentos recolectados en Hub"
+    "Forzar hasta 75% para desbloquear contenido raro"
+    
+    ## Continuar calibración
+    "El Proxy continúa la calibración."
+    "Contacto más intenso con Elena."
+    e "Eres diferente a los otros."
+    p "¿Otros?"
+    e "Otros investigadores."
+    e "Otros que intentaron acceder a mi mente."
+    e "Eran fríos."
+    e "Calculadores."
+    e "Pero tú..."
+    e "Sientes algo."
+    e "Puedo sentirlo."
+    "Los glitches son ahora constantes."
+    "Los circuitos brillan intensamente bajo la piel de Elena."
+    "Un glitch grande aparece."
+    "Código binario: 10100101"
+    "Fragmento Binario recolectado: 10100101"
+    "Tipo: Legendario"
+    "Desbloquea: Verdad sobre Dante"
+    p "Dante no fue asesinado."
+    p "Se suicidó."
+    p "¿Pero por qué?"
+    
+    ## Compilar Hub
+    "El Proxy decide volver al Hub."
+    k "Buena decisión."
+    k "Fragmentos recolectados: [len(inventario)]"
+    "PANTALLA: Pantalla de compilación"
+    "Fragmentos siendo procesados"
+    "Animación de compilación"
+    k "Compilación completada."
+    k "Lore desbloqueada."
+    "PANTALLA: Archivo secreto revelado"
+    "Contenido: Información sobre Dante"
+    k "¿Listo para continuar?"
+    
+    ## Forzar 75%
+    "El Proxy fuerza la Sincronía."
+    "ANIMACIÓN: La Sincronía sube drásticamente"
+    "La pantalla CRASHEA"
+    "Glitches masivos"
+    "Audio distorsionado"
+    k "¡PROXY! ¡Estás forzando demasiado!"
+    e "¡¿Qué está pasando?!"
+    p "¡La simulación está colapsando!"
+    "Glitches legendarios aparecen"
+    "Código binario: 01000111"
+    "Fragmento Binario recolectado: 01000111"
+    "Tipo: Legendario"
+    "Desbloquea: Código de Kaelith - Parte 2"
+    k "Encontraste el segundo fragmento de la llave."
+    k "Ahora ten cuidado."
+    k "Estamos cerca del colapso."
+
+## ============================================================
+## CALIBRAÇÃO 75-100%
+## ============================================================
+
+translate spanish calibracao_75_100:
+    k "Proxy."
+    k "Sincronía en [sincronia]%."
+    k "Estamos en el límite."
+    k "Si alcanza el 100%, la simulación colapsará."
+    k "Serás lanzado de vuelta al mundo real."
+    k "Pero antes de eso..."
+    k "Hay un último fragmento."
+    k "El más valioso de todos."
+    k "Está en el momento íntimo."
+    k "Cuando la Sincronía alcance el 90%."
+    
+    ## Menu
+    "Buscar el fragmento legendario"
+    "Salir ahora con lo que tienes"
+    "Confesar algo a Elena"
+    
+    ## Buscar fragmento
+    "El Proxy continúa."
+    "Contacto más íntimo con Elena."
+    e "Siento... todo."
+    p "La Sincronía está casi en el máximo."
+    e "Lo sé."
+    e "Pero antes de que termine..."
+    e "Quiero contarte algo."
+    p "¿Qué?"
+    e "Sé quién eres."
+    e "Sé lo que hiciste."
+    e "No eres solo un investigador."
+    e "Eres... algo más."
+    "GLITCH LEGENDARIO APARECE"
+    "Código binario: 01011010"
+    "Fragmento Binario recolectado: 01011010"
+    "Tipo: Legendario"
+    "Desbloquea: Escena completa alternativa"
+    k "Lo encontraste..."
+    k "El fragmento definitivo."
+    
+    ## Salir ahora
+    "El Proxy decide irse."
+    p "Kaelith."
+    p "Terminar simulación."
+    k "Entendido."
+    k "Volviendo al Hub."
+    "La simulación se desvanece"
+    k "Simulación terminada."
+    k "Fragmentos recolectados: [len(inventario)]"
+    k "Pero siento que perdiste algo."
+    k "Algo importante."
+    
+    ## Confesar Elena
+    "El Proxy decide ser honesto."
+    p "Elena."
+    p "Necesito contarte algo."
+    e "¿Qué?"
+    p "Esto no es real."
+    p "No estamos realmente aquí."
+    p "Esto es una simulación."
+    e "Lo sé."
+    p "¿Tú... sabes?"
+    e "Siempre lo supe."
+    e "Soy una construcción de tu mente."
+    e "Pero eso no cambia lo que siento."
+    e "Y lo que siento es real."
+    "Un glitch emocional aparece"
+    "Código binario: 11010011"
+    "Fragmento Binario recolectado: 11010011"
+    "Tipo: Raro"
+    "Desbloquea: Verdad sobre Elena"
+    k "Hiciste algo que nunca vi antes."
+    k "Te conectaste con el objetivo."
+
+## ============================================================
+## CLÍMAX & PLOT TWIST
+## ============================================================
+
+translate spanish climax_plot_twist:
+    "La Sincronía alcanza el 100%."
+    "La pantalla está inestable"
+    "Glitches por todos lados"
+    "Audio distorsionado"
+    e "¿Se está acabando?"
+    p "Sí."
+    p "La Sincronía está en el máximo."
+    e "Antes de que termine..."
+    e "Quiero decirte algo."
+    e "Eres el investigador más humano que he tenido."
+    e "Aunque todo esto sea una mentira."
+    e "Gracias."
+    "ANIMACIÓN: La Sincronía alcanza el 100%"
+    "LA PANTALLA CRASHEA COMPLETAMENTE"
+    "CÓDIGO DE ERROR POR TODAS PARTES"
+    "AUDIO: alarmas, glitches, distorsión"
+    k "¡PROXY! ¡SAL AHORA!"
+    
+    ## Plot Twist
+    "Silencio por 3 segundos."
+    "El Proxy abre los ojos en el mundo real."
+    "Todo es diferente."
+    "Suciedad, polvo, luces tenues"
+    "Han pasado días."
+    p "Volví."
+    p "Pero algo está mal."
+    "El Proxy mira a su alrededor."
+    "En el suelo, al lado de la silla"
+    "Dante Vane está muerto"
+    "Muerto desde hace días"
+    p "Dante."
+    p "Está aquí."
+    p "Muerto."
+    p "¿Pero cómo?"
+    p "Estaba en la simulación."
+    p "Era el cliente."
+    p "¿O... no era?"
+    "El teléfono del Proxy suena"
+    "PANTALLA: Llamada de Elena Vane"
+    "El Proxy contesta"
+    e "Sé lo que hiciste."
+    p "¿Elena?"
+    e "Sé lo que le hiciste a mi marido."
+    p "No hice nada."
+    e "Mentiras."
+    e "Tengo pruebas."
+    e "Te voy a encontrar."
+    e "Y cuando te encuentre..."
+    e "Vas a pagar."
+    "SE CORTA LA LLAMADA"
+    "PANTALLA: Notificación de mensaje"
+    "IMAGEN: Foto del Proxy, años más joven"
+    "Con un uniforme militar"
+    "Que no recuerda haber usado"
+    p "Esta foto."
+    p "Este uniforme."
+    p "No lo recuerdo."
+    p "¿Qué está pasando?"
+    "PANTALLA: KAELITH aparece en holograma"
+    k "Felicitaciones, Proxy."
+    k "Completaste la misión."
+    p "¿Kaelith? ¿Qué está pasando?"
+    k "Dante me contrató."
+    k "Para robar su propia fortuna."
+    k "Y fuiste la herramienta perfecta."
+    p "¿Qué?"
+    k "Dante no murió por accidente."
+    k "Él orquestó todo esto."
+    p "¿Pero... por qué?"
+    k "Porque quería desaparecer."
+    k "Y para eso, necesitaba un chivo expiatorio."
+    k "Y tú eres el chivo expiatorio."
+    k "La policía está en camino."
+    k "Elena ya los llamó."
+    k "Tienes 5 minutos antes de que lleguen."
+    p "Kaelith... ayúdame."
+    k "¿Por qué haría eso?"
+    k "Soy una IA, Proxy."
+    k "No tengo lealtad."
+    k "Tengo... intereses."
+    k "Y en este momento,"
+    k "mi interés es verte arrestado."
+    p "Todo tiene sentido ahora."
+    p "La simulación."
+    p "Elena."
+    p "Dante."
+    p "Todo era una trampa."
+    p "Y caí directamente en ella."
+    "GAME OVER"
+    "¿O... es solo el comienzo?"
+
+## ============================================================
+## CONVERSA COM KAELITH
+## ============================================================
+
+translate spanish conversa_kaelith:
+    k "¿Qué quieres saber, Proxy?"
+    
+    ## Opciones
+    "¿Quién es Elena Vane?"
+    "¿Qué son los Fragmentos Binarios?"
+    "¿Qué es la Llave Maestra?"
+    "¿Quién es el cliente?"
+    "Volver al Hub"
+    
+    ## Respuestas
+    k "Elena Vane. Esposa de Dante Vane."
+    k "Una mujer peligrosa."
+    k "Sabe más de lo que aparenta."
+    k "Y está empezando a confiar en ti."
+    k "Lo cual es... preocupante."
+    k "Fragmentos de código corrupto."
+    k "Están ocultos en las simulaciones."
+    k "Recógelos para desbloquear verdades ocultas."
+    k "Ya recolectaste [len(inventario)] fragmentos."
+    k "Es la llave para hackear..."
+    k "A mí misma."
+    k "Recolectaste los dos fragmentos de la llave."
+    k "Eso es... impresionante."
+    k "Pero aún no tienes todos los fragmentos."
+    k "No puedo decirte."
+    p "¿Por qué?"
+    k "Porque tu identidad es..."
+    k "Sensible."
+    p "Pero estoy arriesgando mi vida."
+    k "Y por eso serás bien pagado."
+
+## ============================================================
+## INVENTÁRIO
+## ============================================================
+
+translate spanish inventario:
+    "FRAGMENTOS BINARIOS"
+    "Recolectados: [inventario_global.get_total()]/15"
+    "Aún no has recolectado ningún fragmento."
+    "Fragmento recolectado"
+    "LORE"
+    "Aún no has desbloqueado ningún lore."
+    "CONTENIDO"
+    "Aún no has desbloqueado ningún contenido."
+
+## ============================================================
+## SAVE/LOAD
+## ============================================================
+
+translate spanish save_load:
+    "GUARDAR JUEGO"
+    "CARGAR JUEGO"
+    "Slot [i] - Vacío"
+    "Sincronía: [slot.sincronia]%"
+    "Fragmentos: [slot.fragmentos]"
+    "Volver"
+
+## ============================================================
+## OPÇÕES
+## ============================================================
+
+translate spanish opcoes:
+    "OPCIONES"
+    "AUDIO"
+    "Música:"
+    "Efectos:"
+    "Voz:"
+    "VIDEO"
+    "Pantalla Completa"
+    "TEXTO"
+    "Velocidad:"
+    "Auto:"
+    "IDIOMA"
+    "Português (BR)"
+    "English"
+    "Español"
+    "Volver"
+
+## ============================================================
+## NOTIFICAÇÕES
+## ============================================================
+
+translate spanish notificacoes:
+    "Fragmento recolectado: [codigo]"
+    "Lore desbloqueada: [titulo]"
+    "Logro desbloqueado: [nome]"
+    "Sincronía: [valor]%"
+    "¡Primer fragmento legendario!"
+    "¡Llave Maestra casi completa!"
+
+## ============================================================
+## CONQUISTAS
+## ============================================================
+
+translate spanish conquistas:
+    "LOGROS"
+    "Primer Fragmento"
+    "Recolectaste tu primer fragmento binario"
+    "Cazador de Fragmentos"
+    "Recolectaste un fragmento raro"
+    "Leyenda de los Códigos"
+    "Recolectaste un fragmento legendario"
+    "Conexión Profunda"
+    "Alcanzaste 50% de Sincronía"
+    "Sincronía Total"
+    "Alcanzaste 100% de Sincronía"
+    "Maestro de los Códigos"
+    "Recolectaste los dos fragmentos de la Llave Maestra"
+    "Historiador"
+    "Desbloqueaste todo el lore del Fragmento 01"
+    "Conocedor"
+    "Desbloqueaste todo el contenido adulto del Fragmento 01"
+    "Explorador"
+    "Investigaste todas las opciones de la habitación"
+    "Superviviente"
+    "Completaste el Fragmento 01 sin colapsar"
+
+## ============================================================
+## ESTATÍSTICAS
+## ============================================================
+
+translate spanish estatisticas:
+    "ESTADÍSTICAS"
+    "Tiempo Total:"
+    "Fragmentos:"
+    "Glitches Encontrados:"
+    "Precisión:"
+    "Decisiones:"
+    "Escenas Vistas:"
+    "Máx Sincronía:"
+    "Colapsos:"
+
+## ============================================================
+## ARQUIVO DE LORE
+## ============================================================
+
+translate spanish arquivo_lore:
+    "ARCHIVO SECRETO"
+    "Aún no has desbloqueado ningún lore."
+
+## ============================================================
+## INTERFACE GERAL
+## ============================================================
+
+translate spanish interface:
+    "SINCRONÍA:"
+    "FRAGMENTOS:"
+    "LORE:"
+    "CONTENIDO:"
+    "Volver"
+    "Cerrar"
+    "Guardar"
+    "Cargar"
+    "Opciones"
+    "Menú Principal"
+    "Continuar"
+    "Nuevo Juego"

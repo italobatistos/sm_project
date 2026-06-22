@@ -1,0 +1,29 @@
+/*
+ * Daz Studio Script - Teste MCP (Simplificado)
+ * Apenas verifica se o script roda e le o arquivo de comando
+ */
+
+// Teste basico - apenas loga mensagem
+App.log("================================");
+App.log("  MCP BRIDGE - TESTE OK");
+App.log("  Daz Studio 6 detectado");
+App.log("================================");
+
+// Verifica arquivo de comando
+var sCommandFile = "C:/simulacrum_protocol/tools/daz_mcp/command.txt";
+var oFile = new DzFile(sCommandFile);
+
+if (oFile.exists()) {
+    if (oFile.open(DzFile.ReadOnly)) {
+        var sCommand = oFile.gets();
+        oFile.close();
+        oFile.remove();
+        App.log("COMANDO: " + sCommand);
+    }
+} else {
+    App.log("Nenhum comando encontrado");
+}
+
+App.log("================================");
+App.log("  FIM DO TESTE");
+App.log("================================");

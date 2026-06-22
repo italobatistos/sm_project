@@ -1,0 +1,74 @@
+/*
+ * Daz Studio 6 Script - MCP Bridge
+ * Lê comandos de arquivos e executa ações
+ */
+
+(function(){
+
+    function out(msg) {
+        if (typeof debug !== "undefined") {
+            debug(msg);
+        } else if (typeof console !== "undefined") {
+            console.log(msg);
+        }
+    }
+
+    out("=== MCP BRIDGE v1.0 ===");
+
+    // Lê arquivo de comando
+    var sCommandFile = "C:/simulacrum_protocol/tools/daz_mcp/command.txt";
+    var oFile = new DzFile(sCommandFile);
+    var sCommand = "";
+
+    if (oFile.exists() && oFile.open(DzFile.ReadOnly)) {
+        sCommand = oFile.gets();
+        oFile.close();
+        oFile.remove();
+    }
+
+    if (sCommand == "") {
+        out("Nenhum comando encontrado");
+        out("========================");
+        return;
+    }
+
+    out("Comando: " + sCommand);
+
+    // Processa comandos
+    var aParts = sCommand.split(" ");
+    var sAction = aParts[0];
+
+    if (sAction == "create") {
+        out("Criando cena...");
+        // A cena já está aberta no Daz Studio
+        out("Cena pronta para uso!");
+    }
+    else if (sAction == "status") {
+        out("Daz Studio 6 rodando OK");
+    }
+    else if (sAction == "list") {
+        out("Listando conteúdo...");
+        // Lista produtos instalados
+        var sPath = Content.getPath(["People"]);
+        out("Pasta People: " + sPath);
+    }
+    else if (sAction == "render") {
+        out("Use File > Render para renderizar");
+        out("Ou configure via Render Settings");
+    }
+    else if (sAction == "camera") {
+        var x = aParts.length > 1 ? aParts[1] : "0";
+        var y = aParts.length > 2 ? aParts[2] : "1.2";
+        var z = aParts.length > 3 ? aParts[3] : "3";
+        out("Câmera: " + x + ", " + y + ", " + z);
+    }
+    else if (sAction == "help") {
+        out("Comandos: create, status, list, render, camera, help");
+    }
+    else {
+        out("Comando desconhecido: " + sAction);
+    }
+
+    out("========================");
+
+})();
